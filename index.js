@@ -8,8 +8,9 @@ app.use(express.json());
 
 // Inisialisasi Firebase Admin SDK pakai variabel .env
 admin.initializeApp({
-  credential: admin.credential.cert(require(process.env.SERVICE_ACCOUNT_PATH)),
+  credential: admin.credential.cert(JSON.parse(process.env.SERVICE_ACCOUNT)),
 });
+
 
 // Endpoint hapus user
 app.post("/deleteUser", async (req, res) => {
